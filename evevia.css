@@ -1,58 +1,54 @@
 .eve-cover {
   container-type: inline-size;
   display: grid;
-  grid-template-columns: 38% 62%;
-  align-items: center;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  aspect-ratio: 1.72;
-  border-radius: 22px;
-  background: radial-gradient(ellipse at 84% 72%, #ade8cd, #4ea497 36%, #12615a 65%, #0a4642);
-  color: #fffdf1;
+  aspect-ratio: 1.5;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 82% 90%, #a7f3d8, #459c8c 43%, #07554f 82%);
+  color: #faffef;
 }
 .eve-cover::before {
   content: "";
   position: absolute;
-  inset: -45% -25%;
+  inset: -38%;
   z-index: -1;
-  background: repeating-radial-gradient(ellipse at 80% 60%, transparent 0 22px, #e6fff335 23px, transparent 24px);
-  transform: rotate(-18deg);
+  background: repeating-radial-gradient(ellipse at 75% 70%, transparent 0 5%, #dcfff33d 5.04%, transparent 5.22%);
+  transform: rotate(-23deg);
 }
 .eve-cover strong {
-  padding-left: 6cqw;
-  font: italic 10.6cqw/1 Georgia, serif;
-  letter-spacing: -.07em;
-}
-.eve-cover strong span {
-  display: block;
-  margin-top: 1.8cqw;
-  color: #def7eb;
-  font: 500 clamp(12px,2.6cqw,22px)/1.6 "Microsoft YaHei",sans-serif;
-  letter-spacing: .1em;
+  z-index: 1;
+  margin: 5cqw 0 0 6cqw;
+  font: italic 12cqw/1 Georgia,serif;
+  letter-spacing: -.065em;
 }
 .eve-phones {
+  position: absolute;
+  width: 100%;
+  top: 24%;
+  left: 9%;
   display: flex;
-  align-items: center;
-  gap: 1.5cqw;
-  transform: rotate(-11deg) translateX(3cqw);
+  gap: 3cqw;
+  transform: rotate(-13deg);
 }
 .eve-phones img {
-  width: 19cqw;
+  width: 26cqw;
   aspect-ratio: 1/2;
   object-fit: cover;
   border-radius: 12% / 6%;
-  box-shadow: 0 12px 20px #07342d44;
+  border: .45cqw solid #14332e;
+  box-shadow: 0 2cqw 5cqw #06282255;
 }
-.eve-phones img:first-child { transform: translateY(12%); }
-.eve-phones img:nth-child(2) { transform: translateY(-7%); }
+.eve-phones img:first-child { transform: translateY(9%); }
+.eve-phones img:nth-child(2) { transform: translateY(-6%); }
+.eve-phones img:last-child { transform: translateY(-15%); }
 @media (prefers-reduced-motion: no-preference) {
-  .eve-phones img { transition: translate .42s var(--pop); }
+  .eve-phones img { transition: margin-top .46s var(--pop); align-self: start; }
   .eve-phones img:nth-child(2) { transition-delay: 55ms; }
   .eve-phones img:nth-child(3) { transition-delay: 110ms; }
-  .eve-feature:is(:hover,:focus-visible) img { translate: 0 -7%; }
+  .eve-feature:is(:hover,:focus-visible) img { margin-top: -2.5cqw; }
 }
-.case-intro { max-width: 54rem; }
 .eve-layout { max-width: 960px; margin: auto; }
 .eve-explore, .eve-diagrams { display: grid; gap: 1.5rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
 .eve-explore { align-items: center; grid-template-columns: minmax(0,1fr) 36%; }

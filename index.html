@@ -11,29 +11,85 @@
   <script defer src="motion.js"></script>
 </head>
 <body id="top">
-<header>
-  <a class="brand" href="index.html" aria-label="NAnami 首页">
-    <svg viewBox="0 0 44 40" width="39" height="36" aria-hidden="true">
-      <path fill="currentColor" d="M3 18 5 3Q5 0 8 2l9 6q6-1 11 0l9-6q3-2 3 2l1 15C48 45-6 44 3 18Z"/>
-      <path stroke="#fffaf1" stroke-width="3" stroke-linecap="round" d="M15 19v4m13-4v4"/>
-    </svg>
-    NAnami<span>.</span>
-  </a>
+<header class="mast">
+  <a class="brand" href="index.html" aria-label="NAnami 首页"><span class="mark" aria-hidden="true"></span>NAnami</a>
   <nav aria-label="主导航">
     <a href="index.html#work">作品</a>
     <a href="index.html#about">关于我</a>
     <a class="github" href="https://github.com/QIhai728">GitHub</a>
-    <button class="motion" type="button" aria-label="暂停动效" title="暂停动效" hidden><i></i><i></i><i></i><i></i></button>
+    <button type="button" class="motion" title="暂停动效" aria-label="暂停动效" hidden></button>
   </nav>
 </header>
 <main>
-  <section class="intro">
+  <section class="intro" aria-labelledby="identity">
     <div class="bio">
-      <h1><span class="greeting">Hi, 我是</span> <span class="name">孙鑫宇</span></h1>
-      <p>一名 UI 与交互设计学生，喜欢让界面动起来。</p>
-      <a class="discover" href="#work">看看我的作品</a>
+      <p class="greeting"><span class="dot"></span>你好，我是孙鑫宇</p>
+      <h1 id="identity" lang="en"><span>Interaction</span> <span>Designer<span class="period">.</span></span></h1>
+      <p class="intro-copy">一名 UI 与交互设计学生，喜欢让界面动起来。</p>
+      <a class="discover" href="#work">浏览作品<span class="scroll-sign" aria-hidden="true"></span></a>
     </div>
-      <button class="studio" type="button" aria-label="和戴耳机的小猫打个招呼">
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit"><img fetchpriority="high" src="orbit.webp" width="1254" height="1254" alt=""></div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-heading">
+    <div class="section-bar">
+      <h2 id="work-heading"><span class="mark" aria-hidden="true"></span>精选作品</h2>
+      <div class="views" role="group" aria-label="作品布局" hidden>
+        <button type="button" data-layout="gallery" aria-label="画廊视图" title="画廊视图" aria-pressed="true"></button>
+        <button type="button" data-layout="list" aria-label="列表视图" title="列表视图" aria-pressed="false"></button>
+      </div>
+    </div>
+    <div class="projects">
+      <a class="project eve-feature" href="evevia.html">
+        <div class="eve-cover" aria-hidden="true">
+          <strong>Evevia</strong>
+          <div class="eve-phones">
+            <img src="assets/evevia/browse.png" alt="">
+            <img src="assets/evevia/detail.png" alt="">
+            <img src="assets/evevia/player.png" alt="">
+          </div>
+        </div>
+        <div class="project-title">
+          <h3>Evevia 轻量化观影 App</h3>
+          <p>交互设计 · 信息架构</p>
+        </div>
+      </a>
+      <a class="project aurora-feature" href="aurora.html">
+        <div class="aurora-cover" aria-hidden="true">
+          <strong>Aurora</strong>
+          <div class="tiles">
+            <i class="lamp" style="--col:0;--row:0"></i>
+            <i class="air" style="--col:1;--row:0"></i>
+            <i class="shade" style="--col:2;--row:0"></i>
+            <i class="lock" style="--col:3;--row:0"></i>
+            <i class="camera" style="--col:0;--row:1"></i>
+            <i class="scene" style="--col:1;--row:1"></i>
+            <i class="alarm" style="--col:2;--row:1"></i>
+            <i class="power" style="--col:3;--row:1"></i>
+          </div>
+        </div>
+        <div class="project-title">
+          <h3>Aurora 极光助手</h3>
+          <p>图标系统 · AR 智能家居</p>
+        </div>
+      </a>
+    </div>
+    <details class="examples">
+      <summary>其他设计练习（示例）</summary>
+      <div class="grid"><a class="card" href="campus.html"><div class="art campus" aria-hidden="true"><div class="screen"><small>场馆预约</small><strong>选择时段</strong><div class="slots"><i>09:00</i><i>10:00</i><i>11:00</i><i>14:00</i></div></div></div><p>交互设计 · 示例项目</p><h3>校园场馆预约</h3></a><a class="card" href="type.html"><div class="art type" aria-hidden="true"><b>Aa</b><em>字形研究</em></div><p>视觉设计 · 示例项目</p><h3>字形与版式实验</h3></a></div>
+    </details>
+  </section>
+
+  <section id="about">
+    <div class="about-copy">
+      <h2><span class="mark" aria-hidden="true"></span>关于我</h2>
+      <p>我是孙鑫宇，正在学习 UI 与交互设计。</p>
+      <p>我喜欢从日常操作里找设计问题。怎么更快地选到一部电影？怎样让人一眼认出控制家电的图标？我把这些想法画下来，做成可以点一点、试一试的原型。</p>
+      <a href="https://github.com/QIhai728">GitHub 个人主页</a>
+    </div>
+    <button class="studio" type="button" aria-label="和戴耳机的小猫打个招呼">
         <svg viewBox="0 0 560 420" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <ellipse cx="282" cy="369" rx="232" ry="12" fill="#272623" opacity=".11" stroke="none"/>
           <g class="doodles">
@@ -96,29 +152,7 @@
         </svg>
       </button>
   </section>
-  <section id="work">
-    <h2><span class="spark" aria-hidden="true">✳</span>精选作品 <small lang="en">Selected Works</small></h2>
-    <div class="projects">
-      <a class="project eve-feature" href="evevia.html">
-        <div class="eve-cover" aria-hidden="true"><strong>Evevia<span>观影交互设计</span></strong><div class="eve-phones"><img src="assets/evevia/browse.png" alt=""><img src="assets/evevia/detail.png" alt=""><img src="assets/evevia/player.png" alt=""></div></div>
-        <div class="project-title"><h3>Evevia 轻量化观影 App</h3><p>交互设计 / 信息架构</p></div>
-      </a>
-      <a class="project aurora-feature" href="aurora.html">
-        <div class="aurora-cover"><div><b lang="en">Aurora</b><span>极光助手</span></div><img src="assets/aurora/icons.webp" alt="灯光、空调、窗帘、门锁、摄像头、场景、报警和开关八枚蓝色图标"></div>
-        <div class="project-title"><h3>Aurora 极光助手</h3><p>图标系统 / AR 智能家居</p></div>
-      </a>
-    </div>
-    <details class="examples">
-      <summary>其他设计练习（示例）</summary>
-      <div class="grid"><a class="card" href="campus.html"><div class="art campus" aria-hidden="true"><div class="screen"><small>场馆预约</small><strong>选择时段</strong><div class="slots"><i>09:00</i><i>10:00</i><i>11:00</i><i>14:00</i></div></div></div><p>交互设计 · 示例项目</p><h3>校园场馆预约</h3></a><a class="card" href="type.html"><div class="art type" aria-hidden="true"><b>Aa</b><em>字形研究</em></div><p>视觉设计 · 示例项目</p><h3>字形与版式实验</h3></a></div>
-    </details>
-  </section>
-  <section id="about">
-    <h2><span class="spark" aria-hidden="true">✳</span>关于我 <small lang="en">About Me</small></h2>
-    <p>我是孙鑫宇，正在学习 UI 与交互设计。我喜欢从日常操作里找设计问题，比如怎么更快地选到一部电影，或是让人一眼认出控制家电的图标。</p>
-    <a href="https://github.com/QIhai728">GitHub 个人主页</a>
-  </section>
 </main>
-<footer><a href="index.html">NAnami<span>.</span></a><a href="#top">回到顶部</a></footer>
+<footer><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>NAnami</a><a href="#top">回到顶部</a></footer>
 </body>
 </html>

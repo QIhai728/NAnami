@@ -1,48 +1,46 @@
 .aurora-cover {
   container-type: inline-size;
+  display: grid;
   position: relative;
   isolation: isolate;
-  display: grid;
-  grid-template-columns: 55% 45%;
-  grid-template-rows: 1fr 1fr;
-  align-items: center;
-  aspect-ratio: 1.72;
+  aspect-ratio: 1.5;
   overflow: hidden;
-  border-radius: 22px;
-  background: linear-gradient(90deg, #ccddff1c 1px, transparent 1px) 0 0/24px 24px,
-              linear-gradient(#ccddff1c 1px, transparent 1px) 0 0/24px 24px,
-              linear-gradient(120deg, #233da8, #456eea 65%, #8faafb);
+  border-radius: 24px;
+  background: linear-gradient(90deg,#e4ebff25 1px,transparent 1px) 0 0/28px 28px,
+              linear-gradient(#e4ebff25 1px,transparent 1px) 0 0/28px 28px,
+              linear-gradient(135deg,#2846db,#4e83ff 65%,#9cd2ff);
   color: white;
 }
-.aurora-cover > div {
-  padding-left: 6cqw;
-  align-self: end;
+.aurora-cover strong {
+  margin: 6cqw 0 0 6cqw;
+  font: bold 10cqw/1 Arial,sans-serif;
+  letter-spacing: -.075em;
 }
-.aurora-cover b {
+.tiles {
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  width: 80%;
+  top: 30%;
+  left: 10%;
+  gap: 3cqw;
+  transform: rotate(-10deg) skewX(3deg);
+}
+.tiles i {
   display: block;
-  font: 700 10cqw/1 Arial,sans-serif;
-  letter-spacing: -.065em;
-}
-.aurora-cover span { display: block; margin-top: 1cqw; letter-spacing: .14em; font-size: clamp(12px,2.6cqw,22px); }
-.aurora-cover::after {
-  content: "";
-  grid-area: 1 / 2 / 3 / 3;
-  justify-self: center;
-  width: 29cqw;
   aspect-ratio: 1;
-  border-radius: 24%;
-  background: #f5f7fc url("assets/aurora/icons.webp") 89.8% .5% / 1127% auto no-repeat;
-  box-shadow: .7cqw 1cqw #bfcefa, 1.4cqw 2cqw #7598e1, 2cqw 4cqw 5cqw #0a225a60;
-  transform: rotate(10deg) translate(-1cqw,-1cqw);
+  border-radius: 26%;
+  background: #f5f7fc url("assets/aurora/icons.webp") no-repeat;
+  background-size: 1127% auto;
+  background-position: calc(9.73% + var(--col) * 26.72%) calc(var(--row) * 74.55%);
+  box-shadow: .12cqw .9cqw #b1c6ff, .35cqw 1.4cqw #84a7ff, 0 2cqw 3cqw #17256f55;
 }
-.aurora-cover img {
-  margin-left: 6cqw;
-  width: 43cqw;
-  border-radius: 1.3cqw;
-}
+.tiles i:nth-child(4) { transform: translateY(-12%) rotate(10deg); }
+.tiles i:nth-child(6) { transform: rotate(7deg); }
 @media (prefers-reduced-motion: no-preference) {
-  .aurora-feature .aurora-cover::after { transition: transform .5s var(--pop); }
-  .aurora-feature:is(:hover,:focus-visible) .aurora-cover::after { transform: translate(-1cqw,-3cqw) rotate(-6deg); }
+  .tiles i { transition: transform .45s var(--pop); }
+  .aurora-feature:is(:hover,:focus-visible) i:nth-child(odd) { transform: translateY(-10%) rotate(6deg); }
+  .aurora-feature:is(:hover,:focus-visible) i:nth-child(4) { transform: translateY(-18%) rotate(18deg); }
 }
 .aurora-case section { max-width: 960px; }
 .aurora-case figure img { width: 100%; }
